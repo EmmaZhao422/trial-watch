@@ -71,7 +71,7 @@ def main():
 
     out = {
         "fetched_at": now.isoformat(timespec="seconds"),
-        "source_note": "Updated automatically every day from the ClinicalTrials.gov API v2 by GitHub Actions.",
+        "source_note": "From the ClinicalTrials.gov API v2 via GitHub Actions (manual runs only since 2026-12-14); data as of fetched_at.",
         "trials": rows,
     }
     text = json.dumps(out, ensure_ascii=False, indent=2)

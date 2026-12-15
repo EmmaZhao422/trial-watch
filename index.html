@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trial Watch · Competitor Clinical Trial Intelligence Agent</title>
-<meta name="description" content="Trial Watch (alpha): tracks competitors' clinical trial records daily; an AI Agent investigates changes and writes sourced briefs.">
+<meta name="description" content="Trial Watch (alpha): tracks competitors' clinical trial records (daily refresh paused 14 Dec 2026); an AI Agent investigates changes and writes sourced briefs.">
 <link rel="alternate" type="application/atom+xml" title="Trial Watch: detected registry changes" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@ footer{max-width:1080px;margin:0 auto;padding:18px 20px 40px;border-top:1px soli
 <section class="hero">
   <div>
     <h1>When a competitor's trial record changes, an Agent finds out why and writes a sourced brief</h1>
-    <p>Built for pharma competitive-intelligence and commercial-analytics teams. The watchlist refreshes from ClinicalTrials.gov every day. When a registry record changes, the Agent decides for itself which public sources to check (company announcements, investor materials, regulatory filings and more) and writes a four-part brief: <b>What happened / What sources say / What is still unclear / Analyst view</b>. Every fact links to its source; if nothing explains the change, the brief says "Evidence insufficient".</p>
+    <p>Built for pharma competitive-intelligence and commercial-analytics teams. The watchlist was refreshed from ClinicalTrials.gov roughly daily from 6 Nov to 14 Dec 2026; the daily refresh is now paused, so the data below is as of the last run. When a registry record changes, the Agent decides for itself which public sources to check (company announcements, investor materials, regulatory filings and more) and writes a four-part brief: <b>What happened / What sources say / What is still unclear / Analyst view</b>. Every fact links to its source; if nothing explains the change, the brief says "Evidence insufficient".</p>
     <p class="sub">Current focus: obesity / weight-loss drugs · Phase 2 and 3 trials from Lilly, Novo Nordisk, Amgen, AstraZeneca, Pfizer, Verdiva Bio and Aardvark</p>
   </div>
   <div class="stats" id="stats">
@@ -203,7 +203,7 @@ footer{max-width:1080px;margin:0 auto;padding:18px 20px 40px;border-top:1px soli
   <div class="sec-head"><h2>How it works</h2><span class="sub">Each step is marked as automated, done by the Agent, or done by hand</span></div>
   <div class="flow">
     <div class="step"><span class="n">01</span><b>Watchlist</b><span>Pick a therapeutic area and the competitors' key trials</span><span class="pill todo">Manual</span></div>
-    <div class="step"><span class="n">02</span><b>Daily refresh</b><span>GitHub Actions pulls every trial from the ClinicalTrials.gov API each day and saves a snapshot</span><span class="pill ok">Automated</span></div>
+    <div class="step"><span class="n">02</span><b>Daily refresh</b><span>GitHub Actions pulled every trial from the ClinicalTrials.gov API roughly daily and saved a snapshot (6 Nov to 14 Dec 2026)</span><span class="pill">Paused 14 Dec 2026</span></div>
     <div class="step"><span class="n">03</span><b>Detect changes</b><span>A SQL query compares each registered version of a trial with the one before it and lists every tracked field that changed</span><span class="pill ok">Automated</span></div>
     <div class="step"><span class="n">04</span><b>Investigate</b><span>The Agent chooses what to search and which sources to open, and only uses sources that mention the trial or drug</span><span class="pill acc">Agent</span></div>
     <div class="step"><span class="n">05</span><b>Write the brief</b><span>Four parts + source table + search log; inferences labeled; "Evidence insufficient" when nothing explains the change</span><span class="pill acc">Agent</span></div>
@@ -332,7 +332,7 @@ function renderWatchlist(w){
   const fetched = w.fetched_at ? new Date(w.fetched_at) : null;
   document.getElementById("sUpdated").textContent = fetched ? fmtLocal(fetched) : "Oct 20";
   document.getElementById("sTrials").textContent = w.trials.length;
-  document.getElementById("wlNote").textContent = fetched ? `Refreshed automatically every day · last run: ${fetched.toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"})}` : (w.source_note || "");
+  document.getElementById("wlNote").textContent = fetched ? `Daily refresh paused on Dec 14, 2026 · data as of last run: ${fetched.toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"})}` : (w.source_note || "");
   document.getElementById("wlBody").innerHTML = w.trials.map(t => {
     let recent = "";
     if (fetched && t.last_update_posted){

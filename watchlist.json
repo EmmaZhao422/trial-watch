@@ -1,6 +1,6 @@
 {
   "fetched_at": "2026-12-14T02:29:20+00:00",
-  "source_note": "Updated automatically every day from the ClinicalTrials.gov API v2 by GitHub Actions.",
+  "source_note": "From the ClinicalTrials.gov API v2 via GitHub Actions. Daily refresh paused on 2026-12-14; data as of fetched_at.",
   "trials": [
     {
       "nct": "NCT07153471",
